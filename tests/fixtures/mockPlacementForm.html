@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mock Campus Placement Registration Form — CampusFill Local Test</title>
+    <style>
+      body {
+        font-family: system-ui, -apple-system, sans-serif;
+        max-width: 780px;
+        margin: 32px auto;
+        padding: 0 16px 48px;
+        background: #f6f7f9;
+        color: #111827;
+        line-height: 1.5;
+      }
+      h1 {
+        font-size: 22px;
+        margin-bottom: 4px;
+      }
+      .subtitle {
+        color: #4b5563;
+        font-size: 14px;
+        margin-bottom: 24px;
+      }
+      .card {
+        background: #ffffff;
+        border: 1px solid #d8dee6;
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 16px;
+      }
+      fieldset {
+        border: 1px solid #e5e7eb;
+        border-radius: 6px;
+        padding: 16px;
+        margin-bottom: 16px;
+      }
+      legend {
+        font-weight: 600;
+        padding: 0 8px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        margin-bottom: 12px;
+      }
+      label {
+        font-size: 13px;
+        font-weight: 500;
+      }
+      input[type="text"],
+      input[type="email"],
+      input[type="tel"],
+      input[type="number"],
+      input[type="url"],
+      input[type="password"],
+      select,
+      textarea {
+        padding: 8px 10px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        font-size: 14px;
+      }
+      textarea {
+        min-height: 76px;
+      }
+      .option-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        font-size: 13.5px;
+      }
+      .option-row label {
+        font-weight: 400;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .actions {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      button {
+        padding: 10px 18px;
+        border-radius: 6px;
+        border: 1px solid #1d4ed8;
+        background: #1d4ed8;
+        color: #ffffff;
+        font-weight: 500;
+        cursor: pointer;
+      }
+      #submit-preview {
+        margin-top: 16px;
+        padding: 12px;
+        border-radius: 6px;
+        background: #ecfdf5;
+        border: 1px solid #a7f3d0;
+        color: #065f46;
+        display: none;
+        white-space: pre-wrap;
+        font-size: 13px;
+      }
+      @media (max-width: 640px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>ExampleTech Campus Hiring 2027 — Local Test Form</h1>
+    <p class="subtitle">
+      Offline test page for CampusFill Phase 2. Includes safe exclusions (Father's Name, Guardian
+      Phone, Expected CTC, OTP, CAPTCHA, Password). Nothing is sent over the network.
+    </p>
+
+    <!-- Intentionally mixes a SPA-style div container (without <form>) to test non-<form> scanning -->
+    <div id="mock-registration-root" class="card">
+      <fieldset>
+        <legend>Candidate &amp; Family Details</legend>
+        <div class="grid">
+          <div class="field">
+            <label for="candidate-name">Full Name</label>
+            <input id="candidate-name" name="fullName" type="text" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="father-name">Father's Name</label>
+            <input id="father-name" name="fatherName" type="text" />
+          </div>
+          <div class="field">
+            <label for="personal-email">Personal Email</label>
+            <input id="personal-email" name="personalEmail" type="email" required />
+          </div>
+          <div class="field">
+            <label for="college-email">College Email ID</label>
+            <input id="college-email" name="collegeEmail" type="email" />
+          </div>
+          <div class="field">
+            <label for="student-phone">Mobile Number</label>
+            <input id="student-phone" name="mobile" type="tel" maxlength="10" required />
+          </div>
+          <div class="field">
+            <label for="guardian-phone">Guardian Phone Number</label>
+            <input id="guardian-phone" name="guardianPhone" type="tel" maxlength="10" />
+          </div>
+          <div class="field">
+            <label for="roll-no">University Roll Number</label>
+            <input id="roll-no" name="rollNumber" type="text" />
+          </div>
+          <div class="field">
+            <label for="aadhaar-name">Name as per Aadhaar (in CAPITAL LETTERS)</label>
+            <input id="aadhaar-name" name="aadhaarName" type="text" />
+          </div>
+          <div class="field">
+            <label for="aadhaar-no">Aadhaar Card Number</label>
+            <input id="aadhaar-no" name="aadhaarNumber" type="text" maxlength="12" />
+          </div>
+          <div class="field">
+            <label for="manual-pre-filled">Already Entered Field (Should Be Preserved)</label>
+            <input id="manual-pre-filled" name="rollNote" type="text" value="Keep this text" />
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Addresses</legend>
+        <div class="field">
+          <label for="curr-addr">Current Address</label>
+          <textarea id="curr-addr" name="currentAddress"></textarea>
+        </div>
+        <div class="grid">
+          <div class="field">
+            <label for="curr-pin">Current PIN Code</label>
+            <input id="curr-pin" name="currentPincode" type="text" />
+          </div>
+          <div class="field">
+            <label for="perm-city">Permanent City</label>
+            <input id="perm-city" name="permanentCity" type="text" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="perm-addr">Permanent Address</label>
+          <textarea id="perm-addr" name="permanentAddress"></textarea>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Academic Details</legend>
+        <div class="grid">
+          <div class="field">
+            <label for="college-name">College Name</label>
+            <input id="college-name" name="collegeName" type="text" />
+          </div>
+          <div class="field">
+            <label for="university-name">University Name</label>
+            <input id="university-name" name="universityName" type="text" />
+          </div>
+          <div class="field">
+            <label for="degree-select">Degree</label>
+            <select id="degree-select" name="degree">
+              <option value="">-- Select Degree --</option>
+              <option value="btech">Bachelor of Technology (B.Tech)</option>
+              <option value="mtech">Master of Technology (M.Tech)</option>
+              <option value="mca">Master of Computer Applications (MCA)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="grad-year">Graduation Year</label>
+            <input id="grad-year" name="graduationYear" type="number" />
+          </div>
+        </div>
+
+        <fieldset>
+          <legend>Branch</legend>
+          <div class="option-row">
+            <label><input type="radio" name="branch" value="cse" /> CSE</label>
+            <label><input type="radio" name="branch" value="it" /> Information Technology</label>
+            <label><input type="radio" name="branch" value="ece" /> ECE</label>
+          </div>
+        </fieldset>
+
+        <div class="grid">
+          <div class="field">
+            <label for="cgpa">Current CGPA</label>
+            <input id="cgpa" name="cgpa" type="number" step="0.01" />
+          </div>
+          <div class="field">
+            <label for="backlogs">Active Backlogs</label>
+            <input id="backlogs" name="activeBacklogs" type="number" />
+          </div>
+          <div class="field">
+            <label for="tenth-pct">10th Percentage</label>
+            <input id="tenth-pct" name="tenthPercentage" type="number" step="0.1" />
+          </div>
+          <div class="field">
+            <label for="twelfth-pct">12th Percentage</label>
+            <input id="twelfth-pct" name="twelfthPercentage" type="number" step="0.1" />
+          </div>
+          <div class="field">
+            <label for="diploma-pct">Diploma Percentage (Enter 0 if NA)</label>
+            <input id="diploma-pct" name="diplomaMarks" type="text" />
+          </div>
+          <div class="field">
+            <label for="pg-cgpa">PG / MCA CGPA (Enter 0 if NA)</label>
+            <input id="pg-cgpa" name="pgCgpa" type="text" />
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Technical Skills &amp; Experience</legend>
+        <fieldset>
+          <legend>Technical Skills</legend>
+          <div class="option-row">
+            <label><input type="checkbox" name="skills" value="Java" /> Java</label>
+            <label><input type="checkbox" name="skills" value="TypeScript" /> TypeScript</label>
+            <label><input type="checkbox" name="skills" value="React" /> React</label>
+            <label><input type="checkbox" name="skills" value="SQL" /> SQL</label>
+            <label><input type="checkbox" name="skills" value="Go" /> Go</label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="projects-box">Key Projects</label>
+          <textarea id="projects-box" name="projects"></textarea>
+        </div>
+        <div class="field">
+          <label for="internships-box">Internship Experience</label>
+          <textarea id="internships-box" name="internships"></textarea>
+        </div>
+        <div class="grid">
+          <div class="field">
+            <label for="linkedin">LinkedIn Profile</label>
+            <input id="linkedin" name="linkedin" type="url" />
+          </div>
+          <div class="field">
+            <label for="github">GitHub Profile</label>
+            <input id="github" name="github" type="url" />
+          </div>
+          <div class="field">
+            <label for="resume-url">Resume Google Drive Link</label>
+            <input id="resume-url" name="resumeUrl" type="url" />
+          </div>
+          <div class="field">
+            <label for="resume-file">Upload Resume (PDF)</label>
+            <input id="resume-file" name="resumeFile" type="file" accept="application/pdf,.pdf" />
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Manual &amp; Excluded Fields (Must NOT Be Filled)</legend>
+        <div class="grid">
+          <div class="field">
+            <label for="expected-ctc">Expected CTC (LPA)</label>
+            <input id="expected-ctc" name="expectedCtc" type="text" />
+          </div>
+          <div class="field">
+            <label for="notice-period">Notice Period</label>
+            <input id="notice-period" name="noticePeriod" type="text" />
+          </div>
+          <div class="field">
+            <label for="portal-pass">Create Portal Password</label>
+            <input id="portal-pass" name="password" type="password" />
+          </div>
+          <div class="field">
+            <label for="otp-code">Email OTP</label>
+            <input id="otp-code" name="otp" type="text" autocomplete="one-time-code" />
+          </div>
+          <div class="field">
+            <label for="captcha-box">Enter CAPTCHA</label>
+            <input id="captcha-box" name="captcha" type="text" />
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="actions">
+        <button id="preview-submit-btn" type="button">Preview Local Submission</button>
+      </div>
+      <div id="submit-preview"></div>
+    </div>
+
+    <script>
+      document.getElementById('preview-submit-btn').addEventListener('click', () => {
+        const preview = document.getElementById('submit-preview');
+        const resume = document.getElementById('resume-file').files?.[0]?.name || 'None';
+        preview.style.display = 'block';
+        preview.textContent =
+          'Local preview only (not submitted):\n' +
+          'Full Name: ' + document.getElementById('candidate-name').value + '\n' +
+          'Father Name: ' + document.getElementById('father-name').value + '\n' +
+          'CGPA: ' + document.getElementById('cgpa').value + '\n' +
+          'Resume File: ' + resume;
+      });
+    </script>
+  </body>
+</html>

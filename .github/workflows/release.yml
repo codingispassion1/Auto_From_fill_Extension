@@ -1,0 +1,52 @@
+name: Build & Release CampusFill Extension
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: 'Release version tag (e.g. v0.2.0)'
+        required: true
+        default: 'v0.2.0'
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run typecheck and tests
+        run: npm run typecheck && npm test
+
+      - name: Build extension
+        run: npm run build
+
+      - name: Package CampusFill-extension.zip
+        run: |
+          mkdir -p release
+          cd dist
+          zip -r ../release/CampusFill-extension.zip .
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag_name || github.ref_name }}
+          name: CampusFill ${{ inputs.tag_name || github.ref_name }}
+          generate_release_notes: true
+          files: release/CampusFill-extension.zip
